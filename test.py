@@ -1,19 +1,23 @@
-# Asking for the inputs
-first_number = float(input("Choose the first number in your caculation:"))
-opperation = input("Are you A) Adding, B) Subtracting, C) Multiplying, D) Dividing:")
-second_number = float(input("What is your second number?:"))
+# Installs the lib
+pip install Pillow
 
-# Doing the math
-if opperation.upper() == "A":
-    answer = first_number() + second_number
-elif opperation.upper ==() "B":
-    answer = first_number - second_number
-elif opperation.upper() == "C":
-    answer = first_number * second_number
-elif opperation.upper() == "D":
-    answer = first_number / second_number
-else:
-    print("ERROR: Please select a valid opperator")
+# Imports image module
+from PIL import Image
 
-# Printing out the answer
-print(f"The answer is {answer}")
+# Loab the image you want
+img = Image.open("")
+
+# Function for coverting the image to pure black and white
+def black_and_white(img):
+    img = img.convert("L")
+    pixels = img.load()
+    
+    for i in range(img.width):
+        for j in range(img.height):
+            if pixels[i, j] >= 125:
+                pixels[i, j] = 255
+            else:
+                pixels[i, j] = 0
+    return img
+
+#
